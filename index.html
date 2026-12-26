@@ -23,7 +23,7 @@ h1{font-weight:700;font-size:27px;line-height:1.14;letter-spacing:-.015em;margin
 h2{font-weight:700;font-size:19px;margin:22px 0 6px}
 p{max-width:60ch}
 .lead{color:var(--soft);margin-bottom:14px}
-section[hidden]{display:none}
+[hidden]{display:none!important}
 /* passbook */
 .book{border-top:2px solid var(--ink);margin:12px 0 0}
 .row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);align-items:center}
@@ -54,6 +54,15 @@ input[type=range]{width:100%;height:40px;accent-color:var(--plum)}
 .sum b{text-align:right}
 .q{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .q .seg{width:128px;flex:none;margin:0}
+.row.me.b{padding-top:9px;padding-bottom:9px}.row.me .n b{font-size:17px}
+.chk{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);min-height:56px;padding:6px 0}
+.chk i{width:26px;height:26px;border:2px solid var(--plum);border-radius:7px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.chk[aria-checked=true] i{background:var(--rose);border-color:var(--rose)}
+.chk b{display:block}.chk small{color:var(--soft);font-size:13.5px}.chk em{font-style:normal;font-weight:700}
+.ord{display:grid;grid-template-columns:26px 1fr auto 44px;gap:10px;align-items:center;min-height:54px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ord>i{font-style:normal;font-weight:800;color:var(--plum)}.ord small{display:block;font-size:13.5px;color:var(--soft)}
+.ord .st{font-weight:700;color:#0079a3;text-align:right}.ord.wait .st{color:var(--rose)}
+.up{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--plum);font-size:18px}
 .fix{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#0079a3}.fix.no{color:var(--rose)}
 .go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--rose);color:#fff;font-weight:700;font-size:18px;margin-top:20px}
 .go[disabled]{background:#b9aec4;cursor:not-allowed}
@@ -93,119 +102,146 @@ nav button[aria-current=page]{color:#fff;font-weight:700;box-shadow:inset 0 3px 
 <nav aria-label="Main">
 <button data-t="pay" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Payments</button>
 <button data-t="cover"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/></svg>Cover</button>
-<button data-t="maa"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Maa's book</button>
+<button data-t="maa"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Passbook</button>
 <button data-t="next"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Promises</button>
 </nav>
 <main>
 
 <section id="pay">
-<h1>You already look after someone. Keep it going.</h1>
-<p class="lead">Your payments this month. One of them comes back every month.</p>
+<h1>Three people already count on this month.</h1>
+<p class="lead">Kunal, 25, first job, Pune. No wife, no kids, no life cover.</p>
 <div class="book">
 <div class="row"><div class="d">30 Nov</div><div class="n">Salary</div><div class="a">+ ₹42,000</div></div>
-<div class="row"><div class="d">1 Dec</div><div class="n">Room rent, Pune</div><div class="a">₹9,500</div></div>
-<div class="row me"><div class="d">1 Dec</div><div class="n"><b>To Maa</b><small>Every month. You said it is family.</small></div><div class="a" id="payAmt">₹10,000</div></div>
-<div class="sw"><div><b>Keep this going, even if I can't</b><span id="swTxt">Off. Nothing is shared until you say yes.</span></div><button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Keep this payment going"></button></div>
-<div class="row"><div class="d">3 Dec</div><div class="n">Phone recharge</div><div class="a">₹349</div></div>
-<div class="row"><div class="d">6 Dec</div><div class="n">Groceries</div><div class="a">₹1,280</div></div>
+<div class="row"><div class="d">1 Dec</div><div class="n">Room rent</div><div class="a">₹9,500</div></div>
+<div class="row me b"><div class="d">1 Dec</div><div class="n"><b>To parents</b></div><div class="a" id="payAmt">₹10,000</div></div>
+<div class="row me b"><div class="d">5 Dec</div><div class="n"><b>Study loan EMI</b><small>Papa signed for it</small></div><div class="a">₹6,500</div></div>
+<div class="row me b"><div class="d">7 Dec</div><div class="n"><b>Sister's college SIP</b></div><div class="a">₹2,000</div></div>
+<div class="sw"><div><b>Keep these going, even if I can't</b><span id="swTxt">Off. Nothing is shared until you say yes.</span></div><button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Keep these payments going"></button></div>
+<div class="row"><div class="d">8 Dec</div><div class="n">Phone recharge</div><div class="a">₹349</div></div>
 </div>
-<p class="note">Tap the switch. If you die, the same money keeps reaching Maa on the 1st of every month for 10 years.</p>
+<p class="note">Tap the switch. If you die, the payments you pick keep reaching your family every month for 10 years. Money for parents opens first, in April 2027. The other two open from January 2028.</p>
 </section>
 
 <section id="cover" hidden>
-<h1>Your cover is the size of your promise</h1>
+<h1>What should keep going?</h1>
+<div id="sel" role="group" aria-label="Payments to keep going"></div>
+<label for="amt">You send your parents <output id="amtO">₹10,000</output></label>
+<input type="range" id="amt" min="2000" max="40000" step="1000" value="10000">
+<label for="age">Your age <output id="ageO">25</output></label>
+<input type="range" id="age" min="18" max="45" step="1" value="25">
 <div class="big"><b id="prem">₹197</b><span>a month</span></div>
-<label for="amt">You send every month <output id="amtO">₹10,000</output></label>
-<input type="range" id="amt" min="10000" max="60000" step="5000" value="10000">
-<label id="ageL">Your age</label>
-<div class="seg" id="age" role="group" aria-labelledby="ageL"></div>
-<p class="note" style="margin-top:10px">Sending less than ₹10,000? A group term plan from ₹2 lakh, enough for ₹2,000 a month, comes after the first test.</p>
 <div class="sum">
-<div><span>If you die, Maa gets</span><b id="s1">₹10,000 every month</b></div>
-<div><span>She gets it for</span><b>10 years</b></div>
-<div><span>Cover behind it</span><b id="s2">₹10 lakh</b></div>
-<div><span>You are covered for</span><b id="s4">10 years, to age 35</b></div>
+<div><span>Cover, pure term, 10 years</span><b id="s2">₹10 lakh</b></div>
+<div><span>If you die, your family gets</span><b id="s1">₹10,000 a month</b></div>
+<div><span>For</span><b>10 years</b></div>
+<div id="s5r"><span>And on day one</span><b id="s5"></b></div>
 <div><span>For every ₹100 you send</span><b id="s3">₹2</b></div>
-<div><span>Money short one month?</span><b>15 days to pay, cover stays on</b></div>
+<div><span>First payment</span><b id="s6"></b></div>
+<div><span>You are covered</span><b id="s4">to age 35</b></div>
 </div>
+<p class="note" id="how"></p>
 <h2>Three health questions</h2>
 <div id="qs"></div>
 <p class="note" id="qnote">No medical test. An honest yes does not end things here: a person at the insurer looks at it.</p>
 <h2>The ₹1 promise</h2>
-<p>₹1 goes to Maa's account today. It proves the money can reach her. What should she see?</p>
-<button class="pick" data-m="tell" aria-pressed="true"><b>Tell her now</b><span>She knows whom to call, and can practise the claim.</span></button>
-<button class="pick" data-m="quiet" aria-pressed="false"><b>Only the ₹1 for now</b><span>You tell her when you are ready.</span></button>
+<p>₹1 goes to your parents' account today. It shows the money can reach them. What should they see?</p>
+<button class="pick" data-m="tell" aria-pressed="true"><b>Tell them now</b><span>They know whom to call, and can practise the claim.</span></button>
+<button class="pick" data-m="quiet" aria-pressed="false"><b>Only the ₹1 for now</b><span>You tell them when you are ready.</span></button>
 <div class="msg" id="msg"></div>
 <button class="go" id="on" disabled>Answer the three questions first</button>
 </section>
 
 <section id="try" hidden>
-<h1>Maa's one-minute practice claim</h1>
-<p class="lead">Done while everyone is well. She can stop any time, and nothing is claimed.</p>
+<h1>A one-minute practice claim</h1>
+<p class="lead">Your parents try it while everyone is well. Nothing is claimed.</p>
 <div id="chk"></div>
 <div class="msg" id="ready" hidden role="status"></div>
 <button class="go" id="seen">Skip for now</button>
 </section>
 
 <section id="maa" hidden>
-<h1 id="maaH">What Maa's passbook looks like</h1>
+<h1 id="maaH">What the passbook at home looks like</h1>
 <p class="lead" id="maaL">Move the slider to the month you could no longer send it.</p>
 <label for="mo">Your last transfer <output id="moO"></output></label>
 <input type="range" id="mo" min="1" max="24" value="4">
 <div class="book rows" id="rows"></div>
-<div class="sum"><div><span>Reaches her after you</span><b id="tot"></b></div><div><span>Last credit</span><b id="last"></b></div></div>
-<button class="ghost" id="again">Let Maa practise the claim</button>
+<div class="sum"><div><span>Reaches them after you</span><b id="tot"></b></div><div><span>Last credit</span><b id="last"></b></div></div>
+<button class="ghost" id="again">Practise the claim</button>
 <p class="note">No lump sum to manage and no crore to explain. The date and the amount stay the same.</p>
 </section>
 
 <section id="next" hidden>
 <h1>One switch, many promises</h1>
-<p class="lead">Jaari starts with money for parents. Which one should open after that?</p>
+<p class="lead">Money short this month? Your life cover is paid first, then your promises in the order you set.</p>
+<label for="bal">Money left on the 1st <output id="balO"></output></label>
+<input type="range" id="bal" min="0" max="20000" step="500" value="17000">
+<div id="ord"></div>
+<div class="msg" id="short" role="status"></div>
+<h2>Life changes. Add the next one</h2>
+<p>Which promise should open after these?</p>
 <div id="proms"></div>
-<h2>Or write your own</h2>
-<textarea id="own" aria-label="Your own promise" placeholder="Example: Dadi's medicines, every month"></textarea>
+<textarea id="own" aria-label="Your own promise" placeholder="Or write your own. Example: Dadi's medicines, every month"></textarea>
 <button class="go" id="vote" disabled>Pick a promise</button>
 <div class="msg" id="voted" hidden></div>
 </section>
 
-<p class="note" style="border-top:1px solid var(--line);padding-top:12px;margin-top:26px">Built by team Bankers from Hell, IIM Lucknow, for SBI Life IdeationX 3.0. This is not an SBI or SBI Life page and sells nothing. Prices follow the SBI Life eShield Insta brochure for a healthy non-smoker, 10 years, paid monthly. The monthly payout is our proposal.</p>
+<p class="note" style="border-top:1px solid var(--line);padding-top:12px;margin-top:26px">Built by team Bankers from Hell, IIM Lucknow, for SBI Life IdeationX 3.0. This is not an SBI or SBI Life page and sells nothing. Prices follow SBI Life's eShield Insta brochure and can change after its health checks. The monthly payout is our proposal.</p>
 </main>
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // yearly premium by age, SBI Life eShield Insta, plan A: price at 10 lakh and at 60 lakh; brochure slabs of 5 lakh between
-const T={25:[2315,2946,3576,4207,4839,5470,6101,6732,7363,7994,8625],30:[2479,3192,3904,4616,5329,6041,6754,7466,8179,8891,9604],35:[2890,3809,4727,5646,6564,7483,8401,9320,10238,11157,12075],40:[3713,5044,6376,7707,9039,10371,11702,13034,14366,15698,17029]};
+const T={25:[2315,2946,3576,4207,4839,5470,6101,6732,7363,7994,8625],30:[2479,3192,3904,4616,5329,6041,6754,7466,8179,8891,9604],35:[2890,3809,4727,5646,6564,7483,8401,9320,10238,11157,12075],40:[3713,5044,6376,7707,9039,10371,11702,13034,14366,15698,17029],45:[5327,7467,9607,11747,13887,16027,18167,20308,22448,24588,26728]};
+// 18: the brochure's lowest yearly premium is 2,259 for 10 lakh; larger covers lowered by the same share
+T[18]=T[25].map(v=>v*2259/2315);
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const S={amt:10000,age:25,on:false,msg:'tell',q:[null,null,null],mo:4,pick:null,c:[null,null,null]};
-const prem=()=>T[S.age][(S.amt-10000)/5000]*0.085;
+const S={amt:10000,age:25,sel:[1,1,1],bal:17000,ord:[0,1,2],on:false,msg:'tell',q:[null,null,null],mo:4,pick:null,c:[null,null,null]};
+const AG=[18,25,30,35,40,45];
+const pay=()=>[S.amt,6500,2000];
+const total=()=>pay().reduce((a,v,i)=>a+(S.sel[i]?v:0),0);
+// cover: 100 times the payments, up to the next 5 lakh that SBI Life sells, 10 to 60 lakh
+const cover=()=>Math.min(60,Math.max(10,Math.ceil(total()/5000)*5));
+const yearly=(age,c)=>{const k=(c-10)/5,j=AG.findIndex(a=>a>=age),b=AG[j];if(b===age)return T[b][k];const a=AG[j-1];return T[a][k]+(T[b][k]-T[a][k])*(age-a)/(b-a)};
+const prem=()=>yearly(S.age,cover())*0.085;
 const Q=['Do you smoke or use tobacco?','Have you been in hospital in the last 5 years?','Are you on regular medicine?'];
 $('#qs').innerHTML=Q.map((t,i)=>`<div class="q"><span>${t}</span><div class="seg" role="group" aria-label="${t}"><button data-q="${i}" data-v="0" aria-pressed="false">No</button><button data-q="${i}" data-v="1" aria-pressed="false">Yes</button></div></div>`).join('');
 const C=[['Did ₹1 reach your account?','The account is right. Money will come here.','Give the right account now, while it is easy.'],['Is your name the same on your ID and your bank passbook?','Good. No question later about who you are.','Tell Kunal which spelling is right. SBI Life corrects it now, not during a claim.'],['Can you find your ID and passbook, and this message?','These, the claim form and the death certificate are the main papers.','Keep them together in one place, and tell one more person where.']];
 $('#chk').innerHTML=C.map((t,i)=>`<div class="q"><span>${t[0]}<small class="fix" id="f${i}" hidden></small></span><div class="seg" role="group" aria-label="${t[0]}"><button data-c="${i}" data-v="1" aria-pressed="false">Yes</button><button data-c="${i}" data-v="0" aria-pressed="false">No</button></div></div>`).join('');
-$('#age').innerHTML=Object.keys(T).map(a=>`<button data-a="${a}">${a}</button>`).join('');
-const P=[['Ghar','Money for parents. This one opens first'],['Padhai','The study loan EMI your parents signed for, or a sibling\'s fees'],['Ghar ki EMI','Your half of the home loan or rent'],['Sapna','The SIP you run for someone\'s goal']];
-$('#proms').innerHTML=P.map((p,i)=>`<button class="pick" ${i?'':'disabled style="background:var(--rose);color:#fff;border-color:var(--rose)"'} data-p="${i}" aria-pressed="false"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
+const N=[['Money for parents','Ghar'],["Study loan EMI",'Padhai'],["Sister's college SIP",'Sapna']];
+$('#sel').innerHTML=N.map((n,i)=>`<button class="chk" role="checkbox" data-s="${i}"><i></i><span><b>${n[1]}</b><small>${n[0]}</small></span><em></em></button>`).join('');
+const P=[['Ghar ki EMI','Bought a home: your half of the loan'],['Bachpan','Had a child: school fees every month'],['Saathi','Got married: the rent you share']];
+$('#proms').innerHTML=P.map((p,i)=>`<button class="pick" data-p="${i}" aria-pressed="false"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
 const mon=k=>new Date(2027,k,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
 function go(t){$$('main>section').forEach(s=>s.hidden=s.id!==t);$$('nav button').forEach(b=>b.dataset.t===(t==='try'?'maa':t)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 function draw(){
  const p=prem();
- $('#prem').textContent=inr(p);$('#amtO').textContent=inr(S.amt);$('#payAmt').textContent=inr(S.amt);
- $('#s1').textContent=inr(S.amt)+' every month';$('#s2').textContent='₹'+S.amt/10000*10+' lakh';$('#s3').textContent='₹'+(p/S.amt*100).toFixed(1).replace('.0','');
- $$('#age button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===S.age));
+ const tot=total(),c=cover(),left=c*100000-tot*100;
+ $('#prem').textContent=inr(p);$('#amtO').textContent=inr(S.amt);$('#payAmt').textContent=inr(S.amt);$('#ageO').textContent=S.age;
+ $('#s1').textContent=inr(tot)+' a month';$('#s2').textContent='₹'+c+' lakh';$('#s3').textContent='₹'+(p/tot*100).toFixed(1).replace('.0','');
+ $('#s5r').hidden=left<1000;$('#s5').textContent=inr(left)+' at once';$('#s6').textContent='up to '+inr(Math.round(p)*3)+' (3 months)';
+ $('#how').textContent=`Cover is 100 times the ${inr(tot)} you keep going, taken up to the next size SBI Life sells (₹10 lakh to ₹60 lakh, in steps of ₹5 lakh). `+(AG.includes(S.age)&&S.age>18?'This price is in the SBI Life eShield Insta brochure.':'SBI Life prints prices for ages 25, 30, 35, 40 and 45. This one is our estimate from those.')+' Healthy non-smoker, no GST. The monthly payout assumes the money earns 4% a year.';
+ $$('[data-s]').forEach(b=>{const i=+b.dataset.s;b.setAttribute('aria-checked',!!S.sel[i]);b.querySelector('i').textContent=S.sel[i]?'✓':'';b.querySelector('em').textContent=inr(pay()[i])});
+ // short month: cover first, then promises in the user's order
+ $('#balO').textContent=inr(S.bal);let m=S.bal,lack=0,rows='';
+ const line=(k,n,s,v,ok,up)=>`<div class="ord ${ok?'':'wait'}"><i>${k}</i><span><b>${n}</b><small>${s}</small></span><span class="st">${ok?'Paid':'Waits'}<small>${inr(v)}</small></span>${up===null?'<span></span>':`<button class="up" data-u="${up}" aria-label="Move ${n} up">↑</button>`}</div>`;
+ const pr=Math.round(p);let ok=m>=pr;if(ok)m-=pr;else lack+=pr;rows+=line(1,'Life cover','Always first',pr,ok,null);
+ S.ord.filter(i=>S.sel[i]).forEach((i,k)=>{const v=pay()[i],o=!lack&&m>=v;if(o)m-=v;else lack+=v;rows+=line(k+2,N[i][1],N[i][0],v,o,k?i:null)});
+ $('#ord').innerHTML=rows;const need=Math.max(0,lack-m);
+ $('#short').innerHTML=!lack?'<strong>Everything is paid</strong>Nothing to do this month.':`<strong>Add ${inr(need)} to pay the rest</strong>${S.bal<pr?'You have 15 days to pay for the cover, and it stays on till then.':'Or let it wait a month. Your life cover is paid, so the full promise stays on.'}`;
  $$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',S.q[b.dataset.q]===+b.dataset.v));
  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.msg));
  const done=S.q.every(v=>v!==null),yes=S.q.includes(1),b=$('#on');
  b.disabled=!done;b.textContent=S.on?'Jaari is on. Switch it off':!done?'Answer the three questions first':yes?'Ask for a call from the insurer':'Switch on for '+inr(p)+' a month';
- $('#msg').innerHTML=S.msg==='tell'?`<strong>₹1 received</strong>"Maa, I have made sure this never stops. If anything happens to me, ${inr(S.amt)} will still come on the 1st." Your claim contact is saved in this message.<time>What Maa sees today</time>`:`<strong>₹1 received</strong>From your son.<time>What Maa sees today</time>`;
+ $('#msg').innerHTML=S.msg==='tell'?`<strong>₹1 received</strong>"Maa, I have made sure this never stops. If anything happens to me, ${inr(tot)} will still come every month." Your claim contact is saved in this message.<time>What Maa sees today</time>`:`<strong>₹1 received</strong>From your son.<time>What Maa sees today</time>`;
  $('#tog').setAttribute('aria-checked',S.on);
  $('#swTxt').textContent=S.on?`On. ${inr(p)} a month, stop any time.`:S.call?'The insurer will call you. Still off.':'Off. Nothing is shared until you say yes.';
- $('#s4').textContent='10 years, to age '+(S.age+10);
+ $('#s4').textContent='to age '+(S.age+10);
  // practice claim
  C.forEach((t,i)=>{const f=$('#f'+i),v=S.c[i];f.hidden=v===null;f.textContent=v===null?'':t[v?1:2];f.className='fix'+(v===0?' no':'')});
  $$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',S.c[b.dataset.c]===+b.dataset.v));
  const all=S.c.every(v=>v!==null),bad=S.c.filter(v=>v===0).length;$('#ready').hidden=!all;
  if(all)$('#ready').innerHTML=bad?`<strong>${bad===1?'One thing':bad+' things'} to fix, while it is easy</strong>Put it right this week and try again. This is why the practice comes first.`:'<strong>You are ready</strong>If the day ever comes: call the number in the message and send the papers. A claim with nothing to investigate must be settled within 15 days.';
- $('#seen').textContent=all?"See Maa's passbook":'Skip for now';
+ $('#seen').textContent=all?"See the passbook":'Skip for now';
  // passbook
  $('#moO').textContent='1 '+mon(S.mo-1);
  let h='';const a=Math.max(0,S.mo-3);
@@ -213,15 +249,16 @@ function draw(){
  h+='<div class="stopline">Kunal dies on the 10th. Maa claims, using the contact in her message.</div>';
  for(let k=S.mo;k<S.mo+5;k++)h+=row(k,'From Jaari','Kunal\'s promise, '+(k-S.mo+1)+' of 120',1);
  $('#rows').innerHTML=h;
- $('#tot').textContent=inr(S.amt*120);$('#last').textContent='1 '+mon(S.mo+119);
+ $('#tot').textContent=inr(tot*120);$('#last').textContent='1 '+mon(S.mo+119);
  $$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pick));
  const own=$('#own').value.trim();$('#vote').disabled=S.pick===null&&!own;$('#vote').textContent=own?'Send my idea':S.pick===null?'Pick a promise':'Vote for '+P[S.pick][0];
 }
-const row=(k,n,s,j)=>`<div class="row ${j?'js':''}"><div class="d">1 ${mon(k).split(' ')[0]}</div><div class="n"><b>${n}</b><small>${s}</small></div><div class="a">+ ${inr(S.amt)}</div></div>`;
+const row=(k,n,s,j)=>`<div class="row ${j?'js':''}"><div class="d">1 ${mon(k).split(' ')[0]}</div><div class="n"><b>${n}</b><small>${s}</small></div><div class="a">+ ${inr(total())}</div></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.t)go(d.t);
  if(b.id==='tog'){if(S.on){S.on=false}else go('cover')}
- if(d.a)S.age=+d.a;
+ if(d.s){const i=+d.s;if(!(S.sel[i]&&S.sel.filter(Boolean).length===1))S.sel[i]=S.sel[i]?0:1}
+ if(d.u){const i=+d.u,o=S.ord,vis=o.filter(x=>S.sel[x]),k=vis.indexOf(i);if(k>0){const a=o.indexOf(i),b2=o.indexOf(vis[k-1]);[o[a],o[b2]]=[o[b2],o[a]]}}
  if(d.q)S.q[d.q]=+d.v;
  if(d.m)S.msg=d.m;
  if(d.c)S.c[d.c]=+d.v;
@@ -231,7 +268,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='on'){if(S.on)S.on=false;else if(S.q.includes(1)){S.call=true;go('pay')}else{S.on=true;go(S.msg==='tell'?'try':'maa')}}
  if(b.id==='vote'){const o=$('#own').value.trim();$('#voted').hidden=false;$('#voted').textContent=(o?'Your idea':P[S.pick][0])+' is noted on this phone. In the real thing, the promise with the most votes goes to SBI Life\'s product team every year.'}
  draw()});
-$('#amt').oninput=e=>{S.amt=+e.target.value;draw()};$('#mo').oninput=e=>{S.mo=+e.target.value;draw()};$('#own').oninput=draw;
+$('#amt').oninput=e=>{S.amt=+e.target.value;draw()};$('#age').oninput=e=>{S.age=+e.target.value;draw()};$('#bal').oninput=e=>{S.bal=+e.target.value;draw()};$('#mo').oninput=e=>{S.mo=+e.target.value;draw()};$('#own').oninput=draw;
 draw();
 </script>
 </body>
